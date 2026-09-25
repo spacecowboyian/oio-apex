@@ -20,6 +20,7 @@ import { computeDuration as computePartsDuration } from "./parts-list/layout";
 import { RunHudProps } from "./run-hud/types";
 import { TravelMap, computeTravelMapDuration } from "./travel-map/TravelMap";
 import { TravelMapProps } from "./travel-map/types";
+import { SplitTimeComparison, SplitTimeComparisonProps } from "./split-time/SplitTimeComparison";
 import { SocialCard, SocialCardProps } from "./social/SocialCard";
 import { aspectById } from "./social/aspects";
 import { frame } from "./theme";
@@ -374,6 +375,36 @@ export const RemotionRoot: React.FC = () => {
           const p = props as TravelMapProps;
           return { durationInFrames: computeTravelMapDuration(p.holdSeconds, p.drawSeconds) };
         }}
+      />
+      {/*
+        Head-to-head split-time comparison — side-by-side run breakdown for
+        two drivers. Transparent background; composite over footage or a
+        results graphic. Export as PNG and layer in DaVinci Resolve.
+          npx remotion render src/index.ts SplitTime out.png --props=./split-time-configs/name.json
+      */}
+      <Still
+        id="SplitTime"
+        component={SplitTimeComparison as React.FC}
+        width={1080}
+        height={300}
+        defaultProps={
+          {
+            driver1: {
+              name: "Hudson Smith",
+              car: "2009 Honda Fit Sport",
+              runs: [57.414, 55.212, 54.801, 53.342],
+              cones: [0, 0, 0, 0],
+              total: 220.769,
+            },
+            driver2: {
+              name: "Randall Salso",
+              car: "Toyota",
+              runs: [55.900, 53.287, 52.100, 51.287],
+              cones: [0, 0, 0, 0],
+              total: 212.574,
+            },
+          } as SplitTimeComparisonProps
+        }
       />
       {/*
         Headless PNG export of a single branded social card — no Storybook,
