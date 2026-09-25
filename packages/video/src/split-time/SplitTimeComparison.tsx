@@ -27,13 +27,11 @@ const DRIVER_COL_WIDTH = 240;
 const BAR_COL_WIDTH = 300;
 const GAP_COL_WIDTH = 140;
 
-interface SplitTimeComparisonProps {
+export interface SplitTimeComparisonProps {
   driver1: RallycrossRacer;
   driver2: RallycrossRacer;
   /** Which driver to highlight (1 or 2). Omit for neutral. */
   highlight?: 1 | 2;
-  /** Show as "run-by-run" (default) or "cumulative margin view". */
-  viewMode?: "runs" | "margin";
 }
 
 const headerCell = (label: string) => (
@@ -61,7 +59,7 @@ const driverHeaderRow = (driver: RallycrossRacer) => (
   </div>
 );
 
-const timeBar = (thisRunTime: number, otherRunTime: number) => {
+const timeBar = (thisRunTime: number, otherRunTime: number, _left?: boolean) => {
   const maxTime = Math.max(thisRunTime, otherRunTime);
   const thisWidth = (thisRunTime / maxTime) * 100;
   const gap = thisRunTime - otherRunTime;
@@ -136,7 +134,8 @@ const runRow = (
       <div
         style={{
           width: BAR_COL_WIDTH,
-          paddingX: "20px",
+          paddingLeft: "20px",
+          paddingRight: "20px",
           display: "flex",
           alignItems: "center",
         }}
@@ -178,11 +177,7 @@ const runRow = (
   );
 };
 
-export const SplitTimeComparison: React.FC<SplitTimeComparisonProps> = ({
-  driver1,
-  driver2,
-  highlight,
-}) => {
+export const SplitTimeComparison: React.FC<SplitTimeComparisonProps> = ({ driver1, driver2, highlight }) => {
   const numRuns = Math.min(driver1.runs.length, driver2.runs.length);
   const totalGap = driver1.total - driver2.total;
   const cones1 = totalCones(driver1.cones);
@@ -210,7 +205,8 @@ export const SplitTimeComparison: React.FC<SplitTimeComparisonProps> = ({
           height: HEADER_HEIGHT,
           display: "flex",
           alignItems: "center",
-          paddingX: "20px",
+          paddingLeft: "20px",
+          paddingRight: "20px",
           borderBottom: "2px solid rgba(255,255,255,0.2)",
         }}
       >
@@ -247,7 +243,8 @@ export const SplitTimeComparison: React.FC<SplitTimeComparisonProps> = ({
           height: SUMMARY_HEIGHT,
           display: "flex",
           alignItems: "center",
-          paddingX: "20px",
+          paddingLeft: "20px",
+          paddingRight: "20px",
           borderTop: "2px solid rgba(255,255,255,0.2)",
           background: "rgba(0,0,0,0.5)",
           fontSize: 20,
