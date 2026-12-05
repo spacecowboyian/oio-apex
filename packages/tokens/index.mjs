@@ -22,6 +22,8 @@ export const cornerLabel = tokens.cornerLabel;
 export const frame = tokens.frame;
 export const social = tokens.social;
 export const shape = tokens.shape;
+export const spacing = tokens.spacing;
+export const motion = tokens.motion;
 
 /** Space-joined font stack for a named family, matching video/theme.ts's fontStack. */
 export const fontStack = (name) => tokens.type.fonts[name].stack.join(", ");

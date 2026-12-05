@@ -84,6 +84,14 @@ so rather than shipping an example that quietly breaks the rule.
 
 **Style name:** Apex. "Grit going in, spark coming out."
 
+**Web page roles (2026-12-04):** `spacing.gutter` and `spacing.section.sm` /
+`lg` cover responsive page gutters and section rhythm without repurposing the
+document sheet spacing. `motion.easing.out` / `standard` and
+`motion.duration.fast` / `base` cover interface hover and reveal motion;
+reduced motion must preserve the visible end state. Caption cards remain hard
+cuts. Compact web labels can use the existing `type.scale.caption` step; the
+corner-label `partFontSize` default remains `h5` for existing consumers.
+
 **Color:**
 - Core (pick one by mood): Spark `#F5C200` yellow (payoff/victory), Grit `#D2301E` red (struggle/mechanical, used to be orange)
 - Support: Rust `#E07020` orange (vintage/patina only, not a mood pick), Flag `#4C9F45` green (confirmation/pricing signal only, not a mood pick — per Impeccable's own semantic-color guidance)

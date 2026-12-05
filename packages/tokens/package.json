@@ -5,6 +5,9 @@
   "type": "module",
   "description": "Single source of OIO brand truth: tokens.json + the licensed Helvetica Neue faces. Everything downstream (video, social-card) reads brand values from here — nothing re-derives a color/type/spacing value.",
   "main": "index.mjs",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
   "exports": {
     ".": "./index.mjs",
     "./tokens.json": "./tokens.json",
