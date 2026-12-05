@@ -202,6 +202,18 @@ A raised card for grouping related content on the ground.
 - **Shape:** square corners
 - **Grid:** `minmax(min(<rem>, 100%), 1fr)` — a bare rem minimum cannot shrink when the user raises their text size, which is a real overflow bug and not a theoretical one
 
+## Page spacing and interface motion
+
+Responsive web pages use `spacing.gutter` for their outer gutter and
+`spacing.section.sm` / `spacing.section.lg` for section spacing. The existing
+`spacing.sheet*` and `spacing.ruleMargin` roles remain for document layouts.
+
+Use the `motion` easing and duration roles for hover feedback and content
+reveals, not decoration. Respect `prefers-reduced-motion` while keeping the
+final content visible. Burned-in captions retain their separate hard-cut rule.
+Web labels can use the existing `type.scale.caption` step where appropriate;
+this does not change the corner label's `partFontSize` default.
+
 ## Do's and Don'ts
 
 ### Do
