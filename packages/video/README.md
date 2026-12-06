@@ -404,6 +404,10 @@ pair. See "Batch-exporting clips from Storybook" above.
 
 ## Captions
 
+For the current motion and export rules for simple Shorts labels and captions,
+see [MOTION_GRAPHICS.md](MOTION_GRAPHICS.md). Storybook remains the interactive
+reference; a fast export is reviewed against it before claiming parity.
+
 Burned-in forced captions, all-caps in the brand's translucent-black box. One
 command from a video to a captioned video:
 

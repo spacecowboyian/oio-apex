@@ -5,6 +5,7 @@ import { CaptionCard, computeCaptionDuration, CAPTION_FONT_SIZES } from "./Capti
 import { CaptionCardProps } from "./types";
 import { RenderQueuePanel, RenderJob } from "../dev-tools/RenderQueuePanel";
 import { color, fontStack, type } from "../theme";
+import shortsReference from "../../shorts-reference.json";
 
 const meta: Meta<typeof CaptionCard> = {
   title: "Video/Caption Card",
@@ -128,4 +129,33 @@ export const Playground: StoryObj<CaptionCardProps> = {
 export const Main: Story = {
   args: { text: "Yeah and then I ran right into that cow.", holdSeconds: 2.5 },
   render,
+};
+
+/** One timed card from the shared Shorts fixture, rendered in the actual
+ * vertical frame. Browser preview stays interactive and Python-free. */
+export const ShortsCaption: Story = {
+  args: {
+    text: shortsReference.caption.text,
+    fontSizePx: shortsReference.caption.fontSizePx,
+    bottomOffsetPx: shortsReference.caption.bottomOffsetPx,
+    holdSeconds: shortsReference.caption.end - shortsReference.caption.start,
+  },
+  parameters: {
+    docs: { description: { story: "This is one card from shorts-reference.json. Full export parity requires the corrected 62-card timing set, width checks, caption boundaries, and audio comparison described in MOTION_GRAPHICS.md." } },
+  },
+  render: (args) => (
+    <div style={{ width: 270, height: 480, background: "linear-gradient(180deg, #777 0%, #242424 100%)", overflow: "hidden" }}>
+      <Player
+        component={CaptionCard}
+        inputProps={args}
+        fps={shortsReference.frame.fps}
+        durationInFrames={computeCaptionDuration(args.holdSeconds)}
+        compositionWidth={shortsReference.frame.width}
+        compositionHeight={shortsReference.frame.height}
+        style={{ width: "100%", height: "100%" }}
+        controls
+        loop
+      />
+    </div>
+  ),
 };
