@@ -28,9 +28,9 @@ export type LowerThirdProps = {
    * platform-specific safe area (e.g. reels caption/action UI) pass their own
    * value explicitly instead of relying on this default. */
   safeInsetPx?: number;
-  /** draw the scrim gradient behind the label. Default true (broadcast). Set
-   * false for short-form, where the label instead relies on a `surface`
-   * (light/dark) picked from the footage for contrast — no gradient. */
+  /** draw the scrim gradient behind the label. Default true (broadcast).
+   * The reviewed top-placed short-form recipe also uses a scrim: its true
+   * knockout letters need the footage beneath the box darkened for contrast. */
   scrim?: boolean;
   /** height of the scrim gradient as a % of the frame, when `scrim` is on.
    * Default 24 — correct for a label sitting near its anchored edge (small or
