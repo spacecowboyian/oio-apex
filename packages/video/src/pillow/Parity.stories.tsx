@@ -17,7 +17,7 @@ const rows = [
 const Parity = () => <div style={{ color: "white", fontFamily: fontStack("helvetica"), maxWidth: 900 }}>
   <h1>Pillow export coverage</h1>
   <p>Each Pillow story plays an MP4 encoded from frames drawn by <code>pillow/render.py</code>.
-    Component stories play interactive browser compositions; Rendered Examples play encoded Pillow outputs. A rendered example is not a parity approval;
+    Component stories play interactive browser compositions. The local studio exports supported clips with Pillow and FFmpeg. An export is not a parity approval;
     compare motion stages and output on the same props before replacing a production renderer.</p>
   <table style={{ borderCollapse: "collapse", width: "100%" }}>
     <thead><tr>{["Video component", "Pillow export", "Verification"].map(x =>

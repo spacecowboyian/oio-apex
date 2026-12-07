@@ -1,11 +1,13 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Player } from "@remotion/player";
+import { AbsoluteFill, Sequence, Video, staticFile } from "remotion";
 import { CaptionCard, computeCaptionDuration, CAPTION_FONT_SIZES } from "./CaptionCard";
 import { CaptionCardProps } from "./types";
 import { RenderQueuePanel, RenderJob } from "../dev-tools/RenderQueuePanel";
 import { color, fontStack, type } from "../theme";
 import shortsReference from "../../shorts-reference.json";
+import videoExamples from "../../pillow/storybook-examples.json";
 
 const meta: Meta<typeof CaptionCard> = {
   title: "Video/Caption Card",
@@ -163,4 +165,45 @@ export const ShortsCaption: Story = {
       />
     </div>
   ),
+};
+
+/** Four live caption cards over the same clean footage used for the Pillow
+ * export comparison. The browser draws the cards through CaptionCard. */
+const CaptionSequence: React.FC<{ orientation: "vertical" | "horizontal" }> = ({ orientation }) => {
+  const fixture = videoExamples.captionSequence;
+  const firstFrame = Math.round(fixture.sourceStartSeconds * 30);
+  return <AbsoluteFill>
+    <Video src={staticFile(`pillow/caption-sequence-${orientation}.clean.mp4`)} />
+    {fixture.cards.map((card, index) => {
+      const from = Math.round(card.start * 30) - firstFrame;
+      const durationInFrames = Math.round(card.end * 30) - Math.round(card.start * 30);
+      return <Sequence key={index} from={from} durationInFrames={durationInFrames}>
+        <CaptionCard text={card.text} holdSeconds={durationInFrames / 30}
+          fontSizePx={orientation === "vertical" ? fixture.fontSizePx : 72}
+          bottomOffsetPx={orientation === "vertical" ? 500 : 80} />
+      </Sequence>;
+    })}
+  </AbsoluteFill>;
+};
+
+const footageSequence = (orientation: "vertical" | "horizontal") => {
+  const portrait = orientation === "vertical";
+  return <div>
+    <p style={captionStyle}>Four timed captions over real OIO footage · live Video preview</p>
+    {!portrait && <p style={{ color: color.base.muted }}>Horizontal caption sizing is under review in Apex issue #69.</p>}
+    <Player component={CaptionSequence} inputProps={{ orientation }} fps={30}
+      durationInFrames={91} compositionWidth={portrait ? 1080 : 1920}
+      compositionHeight={portrait ? 1920 : 1080} controls loop
+      style={{ width: portrait ? 270 : 640, maxWidth: "100%" }} />
+  </div>;
+};
+
+export const VerticalFootage: Story = {
+  name: "Vertical footage · four captions",
+  render: () => footageSequence("vertical"),
+};
+
+export const HorizontalFootage: Story = {
+  name: "Horizontal footage · four captions",
+  render: () => footageSequence("horizontal"),
 };

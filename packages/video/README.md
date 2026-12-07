@@ -406,10 +406,10 @@ pair. See "Batch-exporting clips from Storybook" above.
 
 For the current motion and export rules for simple Shorts labels and captions,
 see [MOTION_GRAPHICS.md](MOTION_GRAPHICS.md). Storybook's **Video** section
-shows the interactive browser reference, implemented with Remotion. Its **Rendered Examples** group plays committed, ready-made
-MP4 examples drawn by `pillow/render.py`, so a hosted style guide displays them
-without a render server. `Video/Rendered Examples/Caption Card` includes the same four caption
-boundaries over real OIO footage at 1080×1920 and 1920×1080. `Video/Local
+shows the interactive browser reference, implemented with Remotion.
+`Video/Caption Card` includes four live caption cards over real OIO footage
+at 1080×1920 and 1920×1080. These load in a hosted style guide without a
+render server. `Video/Local
 Studio` edits component props, previews them in the browser immediately, and
 automatically builds a downloadable Pillow/FFmpeg clip when Storybook runs
 locally. This needs `uv`, Pillow, and FFmpeg. A hosted build keeps the Remotion
@@ -417,16 +417,17 @@ preview but does not offer local export. See `Video/Export Coverage` for family-
 coverage; a Pillow export is reviewed against the Video reference before
 claiming parity.
 
-Regenerate the committed examples after changing the renderer or their fixtures:
+Regenerate the short, clean footage plates used by the browser previews when
+their source or crop changes:
 
 ```bash
-uv run packages/video/pillow/build_storybook_examples.py --source-video /absolute/path/to/assembled-clean-v3.mp4
+python3 packages/video/pillow/build_storybook_plates.py --source-video /absolute/path/to/assembled-clean-v3.mp4
 ```
 
 The clean source is the OIO Shorts job `2026-12-05-shorts-producer-test` and is
-provided explicitly. The repository contains only its short encoded example
-and clean studio plate clips, alongside the Pillow-rendered samples. The
-fixtures are in `pillow/storybook-examples.json`.
+provided explicitly. The repository contains only short clean plate clips;
+Storybook draws the captions at playback. The fixtures are in
+`pillow/storybook-examples.json`.
 
 Burned-in forced captions, all-caps in the brand's translucent-black box. One
 command from a video to a captioned video:
