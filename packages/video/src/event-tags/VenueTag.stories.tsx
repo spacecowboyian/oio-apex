@@ -8,7 +8,7 @@ import { RenderQueuePanel, RenderJob } from "../dev-tools/RenderQueuePanel";
 import { color, fontStack, type } from "../theme";
 
 const meta: Meta<typeof VenueTag> = {
-  title: "Remotion/Venue Tag",
+  title: "Video/Venue Tag",
   parameters: { layout: "padded" },
 };
 export default meta;

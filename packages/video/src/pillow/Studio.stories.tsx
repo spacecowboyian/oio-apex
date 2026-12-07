@@ -65,7 +65,7 @@ const Studio = () => {
   const inputStyle: React.CSSProperties = { background: "#242424", border: "1px solid #777", color: "white", padding: 8, width: "100%", boxSizing: "border-box" };
   return <div style={{ color: "white", fontFamily: fontStack("helvetica"), maxWidth: 1350 }}>
     <h1>Video component studio</h1>
-    <p>Set one set of props. Remotion previews it immediately; local Storybook renders the same props with Pillow and FFmpeg for download. Compare appearance and motion before production use. The ready-made Pillow stories remain available in a hosted build.</p>
+    <p>Set one set of props. The Video preview responds immediately; local Storybook renders the same props with Pillow and FFmpeg for download. Compare appearance and motion before production use. The ready-made Pillow stories remain available in a hosted build.</p>
     <div style={{ display: "grid", gridTemplateColumns: "minmax(230px, 320px) minmax(300px, 1fr) minmax(300px, 1fr)", gap: 24, alignItems: "start" }}>
       <div>
         <label>Component<select style={inputStyle} value={kind} onChange={e => choose(e.target.value as Kind)}>{Object.keys(fields).map(value => <option key={value} value={value}>{value}</option>)}</select></label>
@@ -76,12 +76,12 @@ const Studio = () => {
               : <input style={inputStyle} type={field.type ?? "text"} step={field.type === "number" ? "any" : undefined} value={String(props[field.key] ?? "")} onChange={e => setProps({ ...props, [field.key]: field.type === "number" ? Number(e.target.value) : e.target.value })} />}
         </label>)}
       </div>
-      <div><h2>Remotion · browser preview</h2><Player key={`${kind}-${width}`} component={PreviewComposition} inputProps={{ kind, props, orientation }} fps={30} durationInFrames={Math.max(1, duration)} compositionWidth={width} compositionHeight={height} controls loop style={{ width: "100%", aspectRatio: `${width}/${height}`, maxHeight: 700, background: "#242424" }} /></div>
+      <div><h2>Video · interactive preview</h2><Player key={`${kind}-${width}`} component={PreviewComposition} inputProps={{ kind, props, orientation }} fps={30} durationInFrames={Math.max(1, duration)} compositionWidth={width} compositionHeight={height} controls loop style={{ width: "100%", aspectRatio: `${width}/${height}`, maxHeight: 700, background: "#242424" }} /></div>
       <div><h2>Pillow + FFmpeg · local export</h2><PillowClip component={kind} props={props} width={width} height={height} plate={kind === "caption-card" ? orientation : undefined} debounceMs={450} displayWidth={portrait ? 300 : 480} /><p style={{ color: color.base.muted }}>Renders automatically after an edit. Local Storybook only.</p></div>
     </div>
   </div>;
 };
 
-const meta: Meta<typeof Studio> = { title: "Pillow/Local Studio", component: Studio, parameters: { layout: "fullscreen" } };
+const meta: Meta<typeof Studio> = { title: "Video/Local Studio", component: Studio, parameters: { layout: "fullscreen" } };
 export default meta;
 export const PreviewAndExport: StoryObj<typeof Studio> = {};

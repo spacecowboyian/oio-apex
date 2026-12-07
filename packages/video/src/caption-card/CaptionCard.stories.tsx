@@ -8,7 +8,7 @@ import { color, fontStack, type } from "../theme";
 import shortsReference from "../../shorts-reference.json";
 
 const meta: Meta<typeof CaptionCard> = {
-  title: "Remotion/Caption Card",
+  title: "Video/Caption Card",
   parameters: { layout: "padded" },
 };
 export default meta;

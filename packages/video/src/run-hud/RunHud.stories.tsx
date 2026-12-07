@@ -7,7 +7,7 @@ import { color, fontStack, type } from "../theme";
 import { RenderQueuePanel, RenderJob } from "../dev-tools/RenderQueuePanel";
 
 const meta: Meta<typeof RunHud> = {
-  title: "Remotion/Run HUD",
+  title: "Video/Run HUD",
   parameters: { layout: "padded" },
 };
 export default meta;

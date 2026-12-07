@@ -18,7 +18,7 @@ const CHAPTERS: Chapter[] = [
 ];
 
 const meta: Meta<typeof ChapterMarker> = {
-  title: "Remotion/Chapter Marker",
+  title: "Video/Chapter Marker",
   component: ChapterMarker,
   parameters: {
     docs: {

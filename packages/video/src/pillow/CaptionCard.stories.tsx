@@ -5,7 +5,7 @@ const meta: Meta<typeof PillowExample> = {
   title: "Pillow/Caption Card",
   component: PillowExample,
   parameters: { docs: { description: { component:
-    "These ready-made clips contain real Shorts footage and four timed captions drawn with Pillow. They load on a static Storybook host. Use the local studio to edit copy and compare a Remotion preview with a fresh Pillow export." } } },
+    "These ready-made clips contain real Shorts footage and four timed captions drawn with Pillow. They load on a static Storybook host. Use Video/Local Studio to edit copy and compare the interactive preview with a fresh Pillow export." } } },
 };
 export default meta;
 type Story = StoryObj<typeof PillowExample>;
@@ -18,6 +18,6 @@ export const VerticalVideo: Story = {
 
 export const HorizontalVideo: Story = {
   name: "Horizontal video · four captions",
-  render: () => <PillowExample id="caption-horizontal" label="Same footage adapted to 16:9 · four Pillow caption cards"
+  render: () => <PillowExample id="caption-horizontal" label="16:9 caption sizing and width under review in Apex issue #69"
     width={1920} height={1080} />,
 };

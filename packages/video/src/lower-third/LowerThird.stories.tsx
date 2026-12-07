@@ -15,7 +15,7 @@ import { color, fontStack, type } from "../theme";
 const PHOTO_URL = "/betty-datsun-521.png";
 
 const meta: Meta<typeof LowerThird> = {
-  title: "Remotion/Lower Third",
+  title: "Video/Lower Third",
   parameters: { layout: "padded" },
   argTypes: {
     anchor: { control: "radio", options: ["left", "right"] },

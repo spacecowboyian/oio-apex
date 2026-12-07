@@ -17,10 +17,10 @@ const rows = [
 const Parity = () => <div style={{ color: "white", fontFamily: fontStack("helvetica"), maxWidth: 900 }}>
   <h1>Pillow export coverage</h1>
   <p>Each Pillow story plays an MP4 encoded from frames drawn by <code>pillow/render.py</code>.
-    The Remotion section plays browser compositions. A rendered example is not a parity approval;
+    The Video section plays interactive browser compositions. A rendered example is not a parity approval;
     compare motion stages and output on the same props before replacing a production renderer.</p>
   <table style={{ borderCollapse: "collapse", width: "100%" }}>
-    <thead><tr>{["Remotion family", "Pillow export", "Verification"].map(x =>
+    <thead><tr>{["Video component", "Pillow export", "Verification"].map(x =>
       <th key={x} style={{ textAlign: "left", padding: 10, borderBottom: "1px solid #777" }}>{x}</th>)}</tr></thead>
     <tbody>{rows.map(([name, status, note]) => <tr key={name}>
       <td style={{ padding: 10, borderBottom: "1px solid #444" }}>{name}</td>
