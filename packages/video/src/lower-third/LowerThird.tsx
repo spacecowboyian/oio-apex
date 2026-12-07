@@ -119,8 +119,9 @@ export const LowerThird: React.FC<LowerThirdProps> = ({
           (HANDOFF.md §Corner labels): a consistent dark base for the label
           regardless of what's behind it. Sits on the same edge the lockup is
           placed on, and the gradient darkens toward that edge. Short-form posts
-          run scrim={false} and rely on a surface (light/dark) picked from the
-          footage instead — Ian, 2026-07-21.
+          formerly ran scrim={false} and relied on a surface (light/dark)
+          picked from the footage instead — Ian, 2026-07-21; see the
+          superseding 2026-07-31 recipe below.
 
           The height (`scrimHeightPct`, default 24) only ever worked for a label
           sitting near its anchored edge. The short-form recipe pushes the label

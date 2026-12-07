@@ -1,6 +1,7 @@
 import type { StorybookConfig } from '@storybook/react-vite';
 import { renderMiddlewarePlugin } from './render-middleware.mjs';
 import { socialMiddlewarePlugin } from './social-middleware.mjs';
+import { pillowMiddlewarePlugin } from './pillow-middleware.mjs';
 
 const config: StorybookConfig = {
   "stories": [
@@ -24,6 +25,7 @@ const config: StorybookConfig = {
     viteConfig.plugins = viteConfig.plugins ?? [];
     viteConfig.plugins.push(renderMiddlewarePlugin());
     viteConfig.plugins.push(socialMiddlewarePlugin());
+    viteConfig.plugins.push(pillowMiddlewarePlugin());
     return viteConfig;
   }
 };

@@ -60,6 +60,8 @@ export const SocialFrame = React.forwardRef<HTMLDivElement, SocialFrameProps>(
           }}
         >
           {imageUrl && (
+            // html-to-image captures this DOM node; Remotion does not render it.
+            // eslint-disable-next-line @remotion/warn-native-media-tag
             <img
               src={imageUrl}
               alt={[fact, name].filter(Boolean).join(" — ") || "Uploaded photo"}

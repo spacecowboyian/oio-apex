@@ -1,0 +1,17 @@
+{
+  "source": "2026-12-05-shorts-producer-test",
+  "frame": { "width": 1080, "height": 1920, "fps": 30 },
+  "lowerThird": {
+    "fact": "AI PRODUCER",
+    "name": "REAL CAR",
+    "anchor": "left",
+    "surface": "dark",
+    "placement": "top",
+    "safeInsetPx": 400,
+    "scrim": true,
+    "scrimHeightPct": 48,
+    "fontScale": 0.75,
+    "holdSeconds": 4
+  },
+  "caption": { "text": "So Chat's", "start": 0, "end": 1.38, "fontSizePx": 58, "bottomOffsetPx": 500 }
+}

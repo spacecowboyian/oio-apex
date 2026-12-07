@@ -6,6 +6,7 @@ import { LowerThirdProps, LowerThirdBatchItem } from "./types";
 import { computeLowerThirdDuration, computeLowerThirdHeldFrame } from "./LowerThird";
 import { RenderQueuePanel, RenderJob } from "../dev-tools/RenderQueuePanel";
 import exampleBatch from "../../lower-third-configs/example-batch.json";
+import shortsReference from "../../shorts-reference.json";
 import { color, fontStack, type } from "../theme";
 
 /** same working reference photo the leaderboard stories composite against —
@@ -40,6 +41,8 @@ const VideoWindow: React.FC<{ surface: "dark" | "light"; width?: number; height?
       // (same gradient the static CornerLabel story uses) — enough to check the
       // box/plain contrast swap, not a substitute for real footage once available.
       ...(surface === "dark"
+        // Storybook-only photo plate; this div is never part of a Remotion export.
+        // eslint-disable-next-line @remotion/no-background-image
         ? { backgroundImage: `url(${PHOTO_URL})`, backgroundSize: "cover", backgroundPosition: "center" }
         : { background: "linear-gradient(180deg, #c7ccd1 0%, #eceef0 100%)" }),
       overflow: "hidden",
@@ -226,13 +229,38 @@ export const BatchPlayground: StoryObj<{ items: LowerThirdBatchItem[] }> = {
   },
 };
 
-/** The house style — white box, entering from the right. This is the only
- * variant actually in use; `Root.tsx`'s defaultProps matches it. The other
- * two stories below stay only as a reference for the anchor/surface options
- * the component still supports, not alternates in rotation. */
+/** The broadcast reference — white box entering from the right. Root.tsx's
+ * defaultProps matches it. The upper Shorts direction is shown separately
+ * below; the remaining anchor/surface stories show supported options. */
 export const Main: Story = {
   args: { fact: "85 MR2", name: "GOBLIN", anchor: "right", surface: "dark" },
   render,
+};
+
+/** Vertical Shorts reference using the same props as the local export fixture.
+ * The browser Player remains the motion reference; see MOTION_GRAPHICS.md for
+ * the Pillow/FFmpeg comparison gate. The dark plate is preview-only. */
+export const ShortsUpperLabel: Story = {
+  args: shortsReference.lowerThird as LowerThirdProps,
+  parameters: {
+    docs: { description: { story: "Upper labels box the first field and enter from the left. The shared shorts-reference.json fixture drives this browser preview and the parity recipe in MOTION_GRAPHICS.md. The 2026-12-05 fast benchmark used cubic easing, so its entrance and exit have not passed spring-motion parity." } },
+  },
+  render: (args) => (
+    <div style={{ width: 270, height: 480, background: "linear-gradient(180deg, #777 0%, #242424 100%)", overflow: "hidden" }}>
+      <Player
+        component={LowerThird}
+        inputProps={args}
+        fps={shortsReference.frame.fps}
+        durationInFrames={computeLowerThirdDuration(args.holdSeconds, shortsReference.frame.fps)}
+        initialFrame={computeLowerThirdHeldFrame()}
+        compositionWidth={shortsReference.frame.width}
+        compositionHeight={shortsReference.frame.height}
+        style={{ width: "100%", height: "100%" }}
+        controls
+        loop
+      />
+    </div>
+  ),
 };
 
 export const ReferenceLeftAnchor: Story = {

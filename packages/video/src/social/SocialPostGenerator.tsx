@@ -121,7 +121,7 @@ export const SocialPostGenerator: React.FC = () => {
   const onFilesSelected = (fileList: FileList | null) => {
     if (!fileList) return;
     const next: Photo[] = Array.from(fileList).map((file) => ({
-      id: `${file.name}-${file.size}-${file.lastModified}-${Math.random().toString(36).slice(2)}`,
+      id: `${file.name}-${file.size}-${file.lastModified}-${crypto.randomUUID()}`,
       file,
       url: URL.createObjectURL(file),
       ...emptyFields,
@@ -138,7 +138,7 @@ export const SocialPostGenerator: React.FC = () => {
           const file = await fetchAsFile(inboxFileUrl(batch.id, filename), filename, mime);
           const override = batch.prefill.images?.[filename];
           return {
-            id: `${batch.id}-${filename}-${Math.random().toString(36).slice(2)}`,
+            id: `${batch.id}-${filename}-${crypto.randomUUID()}`,
             file,
             url: URL.createObjectURL(file),
             ...emptyFields,
@@ -264,7 +264,6 @@ export const SocialPostGenerator: React.FC = () => {
     setExportingAll(true);
     try {
       for (const photo of photos) {
-        // eslint-disable-next-line no-await-in-loop
         await exportOne(photo);
       }
     } finally {
@@ -282,7 +281,6 @@ export const SocialPostGenerator: React.FC = () => {
       const images = [];
       for (let i = 0; i < selectedPhotos.length; i++) {
         const photo = selectedPhotos[i];
-        // eslint-disable-next-line no-await-in-loop
         const dataUrl = await renderPng(photo);
         if (!dataUrl) throw new Error(`couldn't render ${photo.file.name}`);
         const stem = sanitizeFilename(photo.fact || photo.name) || `photo-${i + 1}`;

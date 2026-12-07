@@ -90,6 +90,8 @@ const VideoWindow: React.FC<{ label: string; width: number; height: number; chil
       style={{
         width,
         height,
+        // Storybook-only reference plate, outside the Remotion composition.
+        // eslint-disable-next-line @remotion/no-background-image
         backgroundImage: `url(${PHOTO_URL})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
@@ -716,6 +718,8 @@ const FullVerticalComposite: React.FC<{
   const boardDisplayHeight = Math.round(boardDisplayWidth * (boardH / boardW));
   return (
     <div style={{ position: "relative", width: displayWidth, height: displayHeight, background: color.base.black, overflow: "hidden" }}>
+      {/* Storybook-only background; not captured by the Remotion player. */}
+      {/* eslint-disable-next-line @remotion/warn-native-media-tag */}
       <img
         src={PHOTO_URL}
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
