@@ -5,7 +5,7 @@
    are the guide's own reference photos served from public/. */
 import React from "react";
 import { color, type as typeTokens } from "../theme";
-import { StackedDisplayHeading } from "./Heading";
+import { PageHeading, StackedDisplayHeading } from "./Heading";
 import "./apex-guide.css";
 
 /**
@@ -372,7 +372,8 @@ export const ApexGuide: React.FC = () => (
             an ad-hoc size, because a page heading has to hold from a phone to a desktop and clamping between
             scale steps keeps it on the scale at both ends. Tracking is
             <b style={{ color: "#e9e5de" }}>positive, not negative</b>: tightening it pulls the heading back toward
-            the condensed look the hero decision rejected. A numbered section heading pairs a mono sequence
+            the condensed look the hero decision rejected. Its optional overline uses the shared CornerLabel:
+            a white boxed fact and plain white name or date. A numbered section heading pairs a mono sequence
             marker in a corner-label box with the title, so it reads as the existing grammar rather than a new
             device. Values live in <span className="mono" style={{ color: "#e9e5de" }}>tokens.json</span> under
             <span className="mono" style={{ color: "#e9e5de" }}>type.heading</span>.
@@ -381,32 +382,22 @@ export const ApexGuide: React.FC = () => (
 
           <div className="subhead">Page heading</div>
           <div style={{ background: "var(--surface-2)", border: "1px solid var(--line)", padding: "1.6rem 1.4rem", marginBottom: "1.6rem" }}>
-            <div style={{ display: "flex", fontSize: "0.72rem", fontWeight: "700", letterSpacing: "0.14em", marginBottom: "0.9rem" }}>
-              <span style={{ background: "#fff", color: "#000", padding: "0.32em 0.55em" }}>KCRX EVENT 5 · MODIFIED RWD</span>
-              <span style={{ color: "#fff", padding: "0.32em 0.55em", border: "1px solid var(--line)", borderLeft: "0" }}>7.19.26</span>
-            </div>
-            <div className="font-helv" style={{ fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.01em", lineHeight: "1.04", fontSize: "clamp(2.25rem, 7vw, 3.625rem)" }}>KCRX Event 5,<br />Build record</div>
-            <p className="specimen-body" style={{ color: "var(--muted)", marginTop: "0.9rem", maxWidth: "40em" }}>The
-            standfirst sits at body size in muted, so the heading carries the whole hierarchy on weight and
-            case rather than needing a second accent.</p>
+            <PageHeading overline={{ fact: "KCRX Event 5 · Modified RWD", name: "7.19.26" }}
+              standfirst="The standfirst sits at body size in muted, so the heading carries the hierarchy with one text color.">
+              KCRX Event 5, Build record
+            </PageHeading>
           </div>
 
           <div className="subhead">Stacked display heading</div>
           <div style={{ background: "var(--surface-2)", border: "1px solid var(--line)", padding: "1.6rem 1.4rem", marginBottom: "1.6rem" }}>
-            <p className="specimen-body" style={{ color: "var(--muted)", marginTop: 0, maxWidth: "60ch" }}>
-              The OIO website launch uses a white setup line and one Spark payoff line. This is a display role
-              below the page hero, separate from the document heading above and the small numbered section heading.
-              The composition supplies a target width inside its safe area. Measure both uppercase lines in the
-              embedded Helvetica after the font loads; whichever line is visually narrower anchors the scale.
-              Fit the wider line to the same ink width, align both ink edges, and measure again when the frame changes.
-              Use measured width, not character count or a phrase-specific ratio. If either line falls outside the
-              readable size bounds, revise the copy or layout. The rule lives in
-              <span className="mono" style={{ color: "#e9e5de" }}> type.stackedDisplayHeading</span>.
-            </p>
             <div style={{ width: "min(100%, 390px)" }}>
               <StackedDisplayHeading setup="A little something" payoff="for the drive"
                 targetWidthFraction={0.75} maxTargetWidthPx={320} />
             </div>
+            <p className="specimen-body" style={{ color: "var(--muted)", marginBottom: 0, maxWidth: "60ch" }}>
+              Website display role: the shorter line sets the size; both lines share one measured ink width.
+              White setup, one accent payoff. The fit rule lives in <span className="mono">type.stackedDisplayHeading</span>.
+            </p>
           </div>
 
           <p className="specimen-body" style={{ fontSize: "0.68rem", textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--muted)", marginBottom: "0.6rem" }}>At a glance</p>

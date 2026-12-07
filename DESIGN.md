@@ -102,7 +102,7 @@ ratio hand-rounded. Every size is one of those steps. Fluid sizes clamp
 
 ### Hierarchy
 
-- **Page heading** (Helvetica Neue, weight 700, uppercase, clamp(2.25rem 7vw 3.625rem), letter-spacing +0.01em, line-height 1.04): the heading for a document, balanced wrap.
+- **Page heading** (Helvetica Neue, weight 700, uppercase, clamp(2.25rem 7vw 3.625rem), letter-spacing +0.01em, line-height 1.04): the heading for a document, balanced wrap and one text color. Its optional overline uses the shared two-part corner label, with a white boxed fact and plain white name or date.
 - **Stacked display heading** (Helvetica Neue Bold, uppercase, white setup line and one mood-accent payoff line): a two-line display role below the page hero. The composition supplies a target width inside its safe area. Measure both lines in the real font after loading; whichever has less visual ink width at the same provisional size grows to that width, and the wider line is fitted to the same width. Align both ink edges with font-bearing corrections. Refit on resize, respect readable size bounds, and revise the copy or layout if both lines cannot fit. See `type.stackedDisplayHeading`; this is distinct from the document heading and the small numbered section heading.
 - **Section heading** (Helvetica Neue, weight 700, 1.125rem, letter-spacing -0.01em): paired with a mono marker in a corner-label box.
 - **Body** (Helvetica Neue, weight 400, 1rem, line-height 1.5): running text.

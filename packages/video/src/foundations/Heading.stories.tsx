@@ -39,7 +39,7 @@ type Story = StoryObj;
 export const Page: Story = {
   render: () => (
     <PageHeading
-      eyebrow="KCRX Event 5 · Modified RWD · 7.19.26"
+      overline={{ fact: "KCRX Event 5 · Modified RWD", name: "7.19.26" }}
       standfirst="The standfirst sits at body size in muted, so the heading carries the whole hierarchy on weight and case rather than needing a second accent."
     >
       KCRX Event 5, Build Record
@@ -47,7 +47,7 @@ export const Page: Story = {
   ),
 };
 
-/** Without the optional eyebrow and standfirst — the heading alone. */
+/** Without the optional overline and standfirst — the heading alone. */
 export const PageBare: Story = {
   name: "Page — bare",
   render: () => <PageHeading>Seized Bolts and Other Lies</PageHeading>,

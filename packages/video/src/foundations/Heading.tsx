@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { color, fontStack, type } from "../theme";
 import { fitStackedLines, type StackedFit } from "./stackedFit";
+import { CornerLabel } from "./CornerLabel";
 import "./heading-font.css";
 
 /**
@@ -21,25 +22,17 @@ export type PageHeadingProps = {
   /** Optional standfirst: body size, muted, so the heading carries the whole
    *  hierarchy on weight and case rather than needing a second accent. */
   standfirst?: React.ReactNode;
-  /** Optional eyebrow above the heading — mono, muted, all caps. */
-  eyebrow?: React.ReactNode;
+  /** Optional two-part overline, rendered with the shared corner-label grammar. */
+  overline?: { fact: string; name: string };
 };
 
-export const PageHeading: React.FC<PageHeadingProps> = ({ children, standfirst, eyebrow }) => (
+export const PageHeading: React.FC<PageHeadingProps> = ({ children, standfirst, overline }) => (
   <header>
-    {eyebrow && (
-      <p
-        style={{
-          fontFamily: fontStack("mono"),
-          fontSize: type.scale.caption,
-          letterSpacing: "0.16em",
-          textTransform: "uppercase",
-          color: color.base.muted,
-          margin: `0 0 ${type.scale.caption}`,
-        }}
-      >
-        {eyebrow}
-      </p>
+    {overline && (
+      <div style={{ marginBottom: type.scale.caption }}>
+        <CornerLabel fact={overline.fact} name={overline.name}
+          anchor="left" surface="dark" fontSize={type.scale.caption} />
+      </div>
     )}
     <h1
       style={{
