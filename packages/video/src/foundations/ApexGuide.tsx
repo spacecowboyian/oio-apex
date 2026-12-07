@@ -6,6 +6,8 @@
 import React from "react";
 import { color, type as typeTokens } from "../theme";
 import { PageHeading, StackedDisplayHeading } from "./Heading";
+import { BrandCircle } from "./BrandCircle";
+import { CornerLabel } from "./CornerLabel";
 import "./apex-guide.css";
 
 /**
@@ -22,12 +24,8 @@ import "./apex-guide.css";
  * and #e9e5de (inline emphasis). Anything that documents the system reads from
  * the token file.
  *
- * The circles keep the guide's own `.brand-circle` markup rather than the
- * BrandCircle component. The two are behaviourally identical — same 0.36/0.533/
- * 0.689/0.644 glyph ratios and same optical-centring offsets, verified against
- * the original CSS — but the guide sizes them by inheriting `--d` from layout
- * wrappers and positions two of them absolutely, which the component's explicit
- * `diameter` prop would have to re-plumb. Worth reconciling; see HANDOFF.
+ * Foundation specimens use their shared components. The positioned photo and
+ * social compositions further below retain their composition-specific markup.
  */
 
 /** The `rgb(...)` pair the guide prints beside each hex, derived rather than typed. */
@@ -149,27 +147,27 @@ export const ApexGuide: React.FC = () => (
           </details>
           <div className="circle-suite">
             <div className="circle-el">
-              <div className="circle-stage"><div className="brand-circle wordmark"><span>OIO</span></div></div>
+              <div className="circle-stage"><BrandCircle variant="wordmark" diameter="var(--d)" invert>OIO</BrandCircle></div>
               <div className="cap">Wordmark</div>
             </div>
             <div className="circle-el">
-              <div className="circle-stage light"><div className="brand-circle wordmark invert"><span>OIO</span></div></div>
-              <div className="cap">Invert — light only</div>
+              <div className="circle-stage light"><BrandCircle variant="wordmark" diameter="var(--d)">OIO</BrandCircle></div>
+              <div className="cap">Black on light</div>
             </div>
             <div className="circle-el">
-              <div className="circle-stage"><div className="brand-circle connector"><span>or</span></div></div>
+              <div className="circle-stage"><BrandCircle variant="connector" diameter="var(--d)" invert>or</BrandCircle></div>
               <div className="cap">Connector</div>
             </div>
             <div className="circle-el">
-              <div className="circle-stage"><div className="brand-circle connector"><span>vs</span></div></div>
+              <div className="circle-stage"><BrandCircle variant="connector" diameter="var(--d)" invert>vs</BrandCircle></div>
               <div className="cap">Connector</div>
             </div>
             <div className="circle-el">
-              <div className="circle-stage"><div className="brand-circle amp"><span>&amp;</span></div></div>
+              <div className="circle-stage"><BrandCircle variant="amp" diameter="var(--d)" invert>&amp;</BrandCircle></div>
               <div className="cap">Ampersand</div>
             </div>
             <div className="circle-el">
-              <div className="circle-stage"><div className="brand-circle num"><span>2</span></div></div>
+              <div className="circle-stage"><BrandCircle variant="num" diameter="var(--d)" invert>2</BrandCircle></div>
               <div className="cap">Number</div>
             </div>
           </div>
@@ -185,19 +183,19 @@ export const ApexGuide: React.FC = () => (
           </details>
           <div className="circle-suite" style={{ alignItems: "flex-end" }}>
             <div className="circle-el" style={{ "--d": "40px" } as React.CSSProperties}>
-              <div className="circle-stage"><div className="brand-circle wordmark"><span>OIO</span></div></div>
+              <div className="circle-stage"><BrandCircle variant="wordmark" diameter="var(--d)" invert>OIO</BrandCircle></div>
               <div className="cap">--d: 40px</div>
             </div>
             <div className="circle-el" style={{ "--d": "72px" } as React.CSSProperties}>
-              <div className="circle-stage"><div className="brand-circle wordmark"><span>OIO</span></div></div>
+              <div className="circle-stage"><BrandCircle variant="wordmark" diameter="var(--d)" invert>OIO</BrandCircle></div>
               <div className="cap">--d: 72px</div>
             </div>
             <div className="circle-el" style={{ "--d": "116px" } as React.CSSProperties}>
-              <div className="circle-stage"><div className="brand-circle wordmark"><span>OIO</span></div></div>
+              <div className="circle-stage"><BrandCircle variant="wordmark" diameter="var(--d)" invert>OIO</BrandCircle></div>
               <div className="cap">--d: 116px</div>
             </div>
             <div className="circle-el" style={{ "--d": "116px" } as React.CSSProperties}>
-              <div className="circle-stage"><div className="brand-circle amp"><span>&amp;</span></div></div>
+              <div className="circle-stage"><BrandCircle variant="amp" diameter="var(--d)" invert>&amp;</BrandCircle></div>
               <div className="cap">--d: 116px</div>
             </div>
           </div>
@@ -579,20 +577,12 @@ export const ApexGuide: React.FC = () => (
           </details>
           <div className="label-row">
             <div className="label-frame dark">
-              <span className="corner-label">
-                <span className="cl-part cl-box"><span className="cl-window" style={{ "--win-img": `linear-gradient(180deg, ${color.neutral.black} 0%, #171310 100%)` } as React.CSSProperties}>1985 MR2</span></span><span className="cl-part cl-plain">GOBLIN</span>
-              </span>
-              <span className="corner-label right">
-                <span className="cl-part cl-plain">AUTOCROSS</span><span className="cl-part cl-box"><span className="cl-window" style={{ "--win-img": `linear-gradient(180deg, ${color.neutral.black} 0%, #171310 100%)` } as React.CSSProperties}>KCRSCCA</span></span>
-              </span>
+              <CornerLabel fact="1985 MR2" name="Goblin" anchor="left" surface="dark" />
+              <CornerLabel fact="Autocross" name="KCRSCCA" anchor="right" surface="dark" />
             </div>
             <div className="label-frame light">
-              <span className="corner-label">
-                <span className="cl-part cl-box"><span className="cl-window" style={{ "--win-img": "linear-gradient(180deg, #c7ccd1 0%, #eceef0 100%)" } as React.CSSProperties}>1985 MR2</span></span><span className="cl-part cl-plain">GOBLIN</span>
-              </span>
-              <span className="corner-label right">
-                <span className="cl-part cl-plain">AUTOCROSS</span><span className="cl-part cl-box"><span className="cl-window" style={{ "--win-img": "linear-gradient(180deg, #c7ccd1 0%, #eceef0 100%)" } as React.CSSProperties}>KCRSCCA</span></span>
-              </span>
+              <CornerLabel fact="1985 MR2" name="Goblin" anchor="left" surface="light" />
+              <CornerLabel fact="Autocross" name="KCRSCCA" anchor="right" surface="light" />
             </div>
           </div>
         </section>
