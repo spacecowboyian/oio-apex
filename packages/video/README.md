@@ -405,8 +405,11 @@ pair. See "Batch-exporting clips from Storybook" above.
 ## Captions
 
 For the current motion and export rules for simple Shorts labels and captions,
-see [MOTION_GRAPHICS.md](MOTION_GRAPHICS.md). Storybook remains the interactive
-reference; a fast export is reviewed against it before claiming parity.
+see [MOTION_GRAPHICS.md](MOTION_GRAPHICS.md). Storybook's **Remotion** section
+shows the browser reference; its **Pillow** section plays encoded frames drawn
+by `pillow/render.py` during local development. See `Pillow/Parity` for the
+family-by-family coverage. A Pillow export is reviewed against the Remotion
+reference before claiming parity.
 
 Burned-in forced captions, all-caps in the brand's translucent-black box. One
 command from a video to a captioned video:

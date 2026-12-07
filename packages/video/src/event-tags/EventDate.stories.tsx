@@ -9,7 +9,7 @@ import { RenderQueuePanel, RenderJob } from "../dev-tools/RenderQueuePanel";
 import { color, fontStack, type } from "../theme";
 
 const meta: Meta<typeof EventDate> = {
-  title: "Video/Event Date Tag",
+  title: "Remotion/Event Date Tag",
   parameters: { layout: "padded" },
 };
 export default meta;

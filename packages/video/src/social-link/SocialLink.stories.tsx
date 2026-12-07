@@ -7,7 +7,7 @@ import { RenderQueuePanel, RenderJob } from "../dev-tools/RenderQueuePanel";
 import { color, fontStack, type } from "../theme";
 
 const meta: Meta<typeof SocialLink> = {
-  title: "Video/Social Link",
+  title: "Remotion/Social Link",
   parameters: { layout: "padded" },
   argTypes: {
     platform: { control: "select", options: ["instagram", "facebook", "youtube", "website"] },

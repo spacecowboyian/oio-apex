@@ -14,7 +14,7 @@ import { scriptFaceState } from "./scriptFont";
 import "../foundations/fonts";
 
 const meta: Meta = {
-  title: "Video/Parts List",
+  title: "Remotion/Parts List",
   // "padded", not "centered" — the Playground puts the export panel beside the
   // player and the pair is wider than a laptop viewport, which "centered" clips
   // with no way to scroll to it.

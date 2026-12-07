@@ -37,7 +37,7 @@ const slugify = (text: string | null | undefined): string =>
     .replace(/^-+|-+$/g, "");
 
 const meta: Meta = {
-  title: "Video/Race Leaderboard",
+  title: "Remotion/Race Leaderboard",
   // "centered" clips anything wider than the viewport with no way to scroll
   // to it — fine for the single-video-window fixed stories, but Playground's
   // three-panel layout is wider than a typical laptop screen. "padded" gives
