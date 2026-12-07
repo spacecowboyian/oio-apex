@@ -188,7 +188,7 @@ def draw_travel_map(frame, props, width, height):
     start = 18
     end = start + max(1, round(float(props.get("drawSeconds", 3.5)) * FPS))
     t = max(0, min(1, (frame - start) / (end - start)))
-    p = 3 * t * t - 2 * t * t * t
+    p = 4 * t ** 3 if t < 0.5 else 1 - (-2 * t + 2) ** 3 / 2
     fill = round(width * p)
     spark = TOKENS["color"]["core"]["spark"]["ramp"]["500"].lstrip("#")
     yellow = tuple(bytes.fromhex(spark))
