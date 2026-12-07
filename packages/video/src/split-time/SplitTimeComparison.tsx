@@ -136,12 +136,13 @@ const runRow = (
       <div
         style={{
           width: BAR_COL_WIDTH,
-          paddingX: "20px",
+          paddingLeft: "20px",
+          paddingRight: "20px",
           display: "flex",
           alignItems: "center",
         }}
       >
-        {timeBar(run1Time, run2Time, true)}
+        {timeBar(run1Time, run2Time)}
       </div>
 
       {/* Gap indicator */}
@@ -210,7 +211,8 @@ export const SplitTimeComparison: React.FC<SplitTimeComparisonProps> = ({
           height: HEADER_HEIGHT,
           display: "flex",
           alignItems: "center",
-          paddingX: "20px",
+          paddingLeft: "20px",
+          paddingRight: "20px",
           borderBottom: "2px solid rgba(255,255,255,0.2)",
         }}
       >
@@ -247,7 +249,8 @@ export const SplitTimeComparison: React.FC<SplitTimeComparisonProps> = ({
           height: SUMMARY_HEIGHT,
           display: "flex",
           alignItems: "center",
-          paddingX: "20px",
+          paddingLeft: "20px",
+          paddingRight: "20px",
           borderTop: "2px solid rgba(255,255,255,0.2)",
           background: "rgba(0,0,0,0.5)",
           fontSize: 20,

@@ -41,6 +41,8 @@ const VideoWindow: React.FC<{ surface: "dark" | "light"; width?: number; height?
       // (same gradient the static CornerLabel story uses) — enough to check the
       // box/plain contrast swap, not a substitute for real footage once available.
       ...(surface === "dark"
+        // Storybook-only photo plate; this div is never part of a Remotion export.
+        // eslint-disable-next-line @remotion/no-background-image
         ? { backgroundImage: `url(${PHOTO_URL})`, backgroundSize: "cover", backgroundPosition: "center" }
         : { background: "linear-gradient(180deg, #c7ccd1 0%, #eceef0 100%)" }),
       overflow: "hidden",
@@ -250,6 +252,7 @@ export const ShortsUpperLabel: Story = {
         inputProps={args}
         fps={shortsReference.frame.fps}
         durationInFrames={computeLowerThirdDuration(args.holdSeconds, shortsReference.frame.fps)}
+        initialFrame={computeLowerThirdHeldFrame()}
         compositionWidth={shortsReference.frame.width}
         compositionHeight={shortsReference.frame.height}
         style={{ width: "100%", height: "100%" }}

@@ -15,6 +15,11 @@ export default meta;
 
 type Story = StoryObj<typeof CaptionCard>;
 
+// Match caption-video.mjs: quantize each speech boundary before subtracting.
+const shortsCaptionFrames =
+  Math.round(shortsReference.caption.end * shortsReference.frame.fps) -
+  Math.round(shortsReference.caption.start * shortsReference.frame.fps);
+
 /** No real-footage plate here, so preview over a mid-tone gradient — the
  * translucent black box (rgba(0,0,0,0.72)) reads clearly against it, the way
  * it would over real footage (where captions land over varied backdrops). */
@@ -138,7 +143,7 @@ export const ShortsCaption: Story = {
     text: shortsReference.caption.text,
     fontSizePx: shortsReference.caption.fontSizePx,
     bottomOffsetPx: shortsReference.caption.bottomOffsetPx,
-    holdSeconds: shortsReference.caption.end - shortsReference.caption.start,
+    holdSeconds: shortsCaptionFrames / shortsReference.frame.fps,
   },
   parameters: {
     docs: { description: { story: "This is one card from shorts-reference.json. Full export parity requires the corrected 62-card timing set, width checks, caption boundaries, and audio comparison described in MOTION_GRAPHICS.md." } },
@@ -149,7 +154,7 @@ export const ShortsCaption: Story = {
         component={CaptionCard}
         inputProps={args}
         fps={shortsReference.frame.fps}
-        durationInFrames={computeCaptionDuration(args.holdSeconds)}
+        durationInFrames={computeCaptionDuration(args.holdSeconds, shortsReference.frame.fps)}
         compositionWidth={shortsReference.frame.width}
         compositionHeight={shortsReference.frame.height}
         style={{ width: "100%", height: "100%" }}
