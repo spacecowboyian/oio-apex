@@ -134,12 +134,13 @@ export const StackedDisplayHeading: React.FC<StackedDisplayHeadingProps> = ({
     <h2 ref={container} data-fit={fit ? (fit.fits ? "fits" : "out-of-bounds") : "measuring"}
       style={{ width: "100%", maxWidth: "100%", overflow: "visible", margin: 0,
         padding: 0, border: "none", fontFamily: `"Apex Helvetica Neue", ${fontStack("helvetica")}`,
-        fontWeight: rule.weight, lineHeight: rule.lineHeight, letterSpacing: rule.letterSpacing,
+        fontWeight: rule.weight, lineHeight: rule.lineHeight,
         textTransform: "uppercase" }}>
       {lines.map((line, index) => <span key={index} style={{ display: "block", width: "max-content",
         position: "relative", left: fit?.offsets[index] ?? 0,
-        whiteSpace: "nowrap", visibility: fit ? "visible" : "hidden",
+        whiteSpace: "nowrap", visibility: fit?.fits ? "visible" : "hidden",
         fontSize: fit?.sizes[index] ?? minSize,
+        letterSpacing: rule.letterSpacing,
         color: index === 0 ? color.base.white : color.core[accent].ramp[500] }}>{line}</span>)}
     </h2>
     {error && <p role="alert">{error}</p>}
