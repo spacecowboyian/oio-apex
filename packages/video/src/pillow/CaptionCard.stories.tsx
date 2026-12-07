@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { PillowExample } from "./PillowExample";
 
 const meta: Meta<typeof PillowExample> = {
-  title: "Pillow/Caption Card",
+  title: "Video/Rendered Examples/Caption Card",
   component: PillowExample,
   parameters: { docs: { description: { component:
     "These ready-made clips contain real Shorts footage and four timed captions drawn with Pillow. They load on a static Storybook host. Use Video/Local Studio to edit copy and compare the interactive preview with a fresh Pillow export." } } },

@@ -65,7 +65,7 @@ const Studio = () => {
   const inputStyle: React.CSSProperties = { background: "#242424", border: "1px solid #777", color: "white", padding: 8, width: "100%", boxSizing: "border-box" };
   return <div style={{ color: "white", fontFamily: fontStack("helvetica"), maxWidth: 1350 }}>
     <h1>Video component studio</h1>
-    <p>Set one set of props. The Video preview responds immediately; local Storybook renders the same props with Pillow and FFmpeg for download. Compare appearance and motion before production use. The ready-made Pillow stories remain available in a hosted build.</p>
+    <p>Set one set of props. The Video preview responds immediately; local Storybook renders the same props with Pillow and FFmpeg for download. Compare appearance and motion before production use. Ready-made exports are under Video / Rendered Examples in a hosted build.</p>
     <div style={{ display: "grid", gridTemplateColumns: "minmax(230px, 320px) minmax(300px, 1fr) minmax(300px, 1fr)", gap: 24, alignItems: "start" }}>
       <div>
         <label>Component<select style={inputStyle} value={kind} onChange={e => choose(e.target.value as Kind)}>{Object.keys(fields).map(value => <option key={value} value={value}>{value}</option>)}</select></label>

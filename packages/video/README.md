@@ -406,14 +406,14 @@ pair. See "Batch-exporting clips from Storybook" above.
 
 For the current motion and export rules for simple Shorts labels and captions,
 see [MOTION_GRAPHICS.md](MOTION_GRAPHICS.md). Storybook's **Video** section
-shows the interactive browser reference, implemented with Remotion. Its **Pillow** section plays committed, ready-made
+shows the interactive browser reference, implemented with Remotion. Its **Rendered Examples** group plays committed, ready-made
 MP4 examples drawn by `pillow/render.py`, so a hosted style guide displays them
-without a render server. `Pillow/Caption Card` includes the same four caption
+without a render server. `Video/Rendered Examples/Caption Card` includes the same four caption
 boundaries over real OIO footage at 1080×1920 and 1920×1080. `Video/Local
 Studio` edits component props, previews them in the browser immediately, and
 automatically builds a downloadable Pillow/FFmpeg clip when Storybook runs
 locally. This needs `uv`, Pillow, and FFmpeg. A hosted build keeps the Remotion
-preview but does not offer local export. See `Pillow/Parity` for family-by-family
+preview but does not offer local export. See `Video/Export Coverage` for family-by-family
 coverage; a Pillow export is reviewed against the Video reference before
 claiming parity.
 

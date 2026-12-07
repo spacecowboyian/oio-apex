@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { PillowExample } from "./PillowExample";
 
-const meta: Meta<typeof PillowExample> = { title: "Pillow/Travel Map", component: PillowExample };
+const meta: Meta<typeof PillowExample> = { title: "Video/Rendered Examples/Travel Map", component: PillowExample };
 export default meta;
 type Story = StoryObj<typeof PillowExample>;
 export const Main: Story = {
