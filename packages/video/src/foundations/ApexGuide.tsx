@@ -5,6 +5,7 @@
    are the guide's own reference photos served from public/. */
 import React from "react";
 import { color, type as typeTokens } from "../theme";
+import { StackedDisplayHeading } from "./Heading";
 import "./apex-guide.css";
 
 /**
@@ -388,6 +389,24 @@ export const ApexGuide: React.FC = () => (
             <p className="specimen-body" style={{ color: "var(--muted)", marginTop: "0.9rem", maxWidth: "40em" }}>The
             standfirst sits at body size in muted, so the heading carries the whole hierarchy on weight and
             case rather than needing a second accent.</p>
+          </div>
+
+          <div className="subhead">Stacked display heading</div>
+          <div style={{ background: "var(--surface-2)", border: "1px solid var(--line)", padding: "1.6rem 1.4rem", marginBottom: "1.6rem" }}>
+            <p className="specimen-body" style={{ color: "var(--muted)", marginTop: 0, maxWidth: "60ch" }}>
+              The OIO website launch uses a white setup line and one Spark payoff line. This is a display role
+              below the page hero, separate from the document heading above and the small numbered section heading.
+              The composition supplies a target width inside its safe area. Measure both uppercase lines in the
+              embedded Helvetica after the font loads; whichever line is visually narrower anchors the scale.
+              Fit the wider line to the same ink width, align both ink edges, and measure again when the frame changes.
+              Use measured width, not character count or a phrase-specific ratio. If either line falls outside the
+              readable size bounds, revise the copy or layout. The rule lives in
+              <span className="mono" style={{ color: "#e9e5de" }}> type.stackedDisplayHeading</span>.
+            </p>
+            <div style={{ width: "min(100%, 390px)" }}>
+              <StackedDisplayHeading setup="A little something" payoff="for the drive"
+                targetWidthFraction={0.75} maxTargetWidthPx={320} />
+            </div>
           </div>
 
           <p className="specimen-body" style={{ fontSize: "0.68rem", textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--muted)", marginBottom: "0.6rem" }}>At a glance</p>

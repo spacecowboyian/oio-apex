@@ -1,5 +1,7 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { color, fontStack, type } from "../theme";
+import { fitStackedLines, type StackedFit } from "./stackedFit";
+import "./heading-font.css";
 
 /**
  * The locked page-heading style (tokens.json `type.heading`, locked 2026-07-28)
@@ -74,6 +76,83 @@ export const PageHeading: React.FC<PageHeadingProps> = ({ children, standfirst, 
     )}
   </header>
 );
+
+export type StackedDisplayHeadingProps = {
+  setup: string;
+  payoff: string;
+  /** The composition chooses its target inside the available safe width. */
+  targetWidthFraction: number;
+  maxTargetWidthPx?: number;
+  accent?: "spark" | "grit";
+};
+
+/** The OIO website launch's equal-ink-width display heading. */
+export const StackedDisplayHeading: React.FC<StackedDisplayHeadingProps> = ({
+  setup, payoff, targetWidthFraction, maxTargetWidthPx, accent = "spark",
+}) => {
+  const container = useRef<HTMLHeadingElement>(null);
+  const [fit, setFit] = useState<StackedFit | null>(null);
+  const [error, setError] = useState("");
+  const rule = type.stackedDisplayHeading;
+  const minSize = parseFloat(type.scale[rule.minSize as "h6"]) * 16;
+  const maxSize = parseFloat(type.scale[rule.maxSize as "heroLg"]) * 16;
+  const lines = [setup.toUpperCase(), payoff.toUpperCase()] as const;
+
+  useEffect(() => {
+    let live = true;
+    let observer: ResizeObserver | undefined;
+    const measuredLines = [setup.toUpperCase(), payoff.toUpperCase()];
+    const update = () => {
+      const available = container.current?.clientWidth ?? 0;
+      if (!available) return;
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return setError("Canvas text measurement is unavailable");
+      ctx.font = '700 100px "Apex Helvetica Neue"';
+      ctx.letterSpacing = "1px";
+      const metrics = measuredLines.map((line) => {
+        const measured = ctx.measureText(line);
+        return { left: measured.actualBoundingBoxLeft,
+          width: measured.actualBoundingBoxLeft + measured.actualBoundingBoxRight };
+      }) as [{ left: number; width: number }, { left: number; width: number }];
+      try {
+        setFit(fitStackedLines(metrics,
+          Math.min(available * targetWidthFraction, maxTargetWidthPx ?? Infinity),
+          available, minSize, maxSize));
+        setError("");
+      } catch (reason) {
+        setError(String(reason));
+      }
+    };
+    document.fonts.load('700 100px "Apex Helvetica Neue"').then(() => {
+      if (!live) return;
+      if (!document.fonts.check('700 100px "Apex Helvetica Neue"')) {
+        setError("Embedded Apex Helvetica Neue did not load");
+        return;
+      }
+      update();
+      observer = new ResizeObserver(update);
+      if (container.current) observer.observe(container.current);
+    }).catch((reason) => { if (live) setError(String(reason)); });
+    return () => { live = false; observer?.disconnect(); };
+  }, [setup, payoff, targetWidthFraction, maxTargetWidthPx, minSize, maxSize]);
+
+  return <>
+    <h2 ref={container} data-fit={fit ? (fit.fits ? "fits" : "out-of-bounds") : "measuring"}
+      style={{ width: "100%", maxWidth: "100%", overflow: "visible", margin: 0,
+        padding: 0, border: "none", fontFamily: `"Apex Helvetica Neue", ${fontStack("helvetica")}`,
+        fontWeight: rule.weight, lineHeight: rule.lineHeight, letterSpacing: rule.letterSpacing,
+        textTransform: "uppercase" }}>
+      {lines.map((line, index) => <span key={index} style={{ display: "block", width: "max-content",
+        position: "relative", left: fit?.offsets[index] ?? 0,
+        whiteSpace: "nowrap", visibility: fit ? "visible" : "hidden",
+        fontSize: fit?.sizes[index] ?? minSize,
+        color: index === 0 ? color.base.white : color.core[accent].ramp[500] }}>{line}</span>)}
+    </h2>
+    {error && <p role="alert">{error}</p>}
+    {fit && !fit.fits && <p role="status">Heading cannot reach its target width within the readable size bounds. Revise the copy or layout.</p>}
+  </>;
+};
 
 export type SectionHeadingProps = {
   /** Sequence marker — rendered in the corner-label box. */
