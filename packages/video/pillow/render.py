@@ -192,9 +192,9 @@ def draw_travel_map(frame, props, width, height):
     fill = round(width * p)
     spark = TOKENS["color"]["core"]["spark"]["ramp"]["500"].lstrip("#")
     yellow = tuple(bytes.fromhex(spark))
-    draw.rectangle((0, 0, width, bar_height), fill=(*yellow, 128))
+    draw.rectangle((0, 0, width - 1, bar_height - 1), fill=(*yellow, 128))
     if fill:
-        draw.rectangle((0, 0, fill, bar_height), fill=(*yellow, 255))
+        draw.rectangle((0, 0, fill - 1, bar_height - 1), fill=(*yellow, 255))
     center = bar_height / 2
     left = str(props["fromLabel"])
     right = str(props["toLabel"])
@@ -207,7 +207,7 @@ def draw_travel_map(frame, props, width, height):
         left_bound = pad + label_face.getlength(left) + gap + box_width
         right_bound = width - pad - label_face.getlength(right) - gap
         box_right = min(max(fill, left_bound), max(right_bound, left_bound))
-        draw.rectangle((round(box_right - box_width), 0, round(box_right), bar_height), fill=(0, 0, 0, 255))
+        draw.rectangle((round(box_right - box_width), 0, round(box_right) - 1, bar_height - 1), fill=(0, 0, 0, 255))
         draw.text((round(box_right - box_width / 2), center), miles, font=mile_face,
                   anchor="mm", fill=(*yellow, 255))
     opacity = max(0, min(1, frame / 12))

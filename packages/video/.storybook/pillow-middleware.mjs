@@ -41,7 +41,8 @@ export const pillowMiddlewarePlugin = () => ({
             width < 100 || height < 100 || width > 3840 || height > 3840) {
           return sendJson(res, 400, { error: "Unsupported component or frame" });
         }
-        const hash = createHash("sha256").update(JSON.stringify({ component, props, width, height })).digest("hex");
+        const rendererMtime = (await fs.stat(path.join(root, "pillow/render.py"))).mtimeMs;
+        const hash = createHash("sha256").update(JSON.stringify({ component, props, width, height, rendererMtime })).digest("hex");
         await fs.mkdir(cache, { recursive: true });
         const propsPath = path.join(cache, `${hash}.json`);
         const output = path.join(cache, `${hash}.mp4`);
