@@ -225,7 +225,7 @@ def preview_background(width, height):
     return background
 
 
-def render(component, props, output, width, height, preview):
+def render(component, props, output, width, height, preview, preview_plate=None):
     if SPRING["fps"] != FPS:
         raise ValueError("Spring samples must match FPS")
     normalized = normalize(component, props)
@@ -233,6 +233,25 @@ def render(component, props, output, width, height, preview):
     if count <= 0 or count > 1800:
         raise ValueError("Frame count outside supported range")
     output.parent.mkdir(parents=True, exist_ok=True)
+    if preview_plate is not None:
+        if not preview or component != "caption-card" or not preview_plate.is_file():
+            raise ValueError("A preview plate requires a caption card and an existing video")
+        with tempfile.TemporaryDirectory(prefix="apex-pillow-plate-") as temp:
+            card = Path(temp) / "card.png"
+            draw_caption(normalized, width, height).save(card)
+            subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+                            "-stream_loop", "-1", "-i", str(preview_plate),
+                            "-loop", "1", "-framerate", str(FPS), "-i", str(card),
+                            "-filter_complex", "[0:v][1:v]overlay=0:0:format=auto[v]",
+                            "-map", "[v]", "-map", "0:a?", "-t", str(count / FPS),
+                            "-frames:v", str(count), "-c:v", "libx264", "-preset", "veryfast",
+                            "-crf", "22", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k",
+                            "-movflags", "+faststart", str(output)], check=True)
+            subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+                            "-ss", str(min(count / FPS / 2, 1)), "-i", str(output),
+                            "-frames:v", "1", str(output.with_suffix(".poster.png"))], check=True)
+        return {"component": component, "frames": count, "fps": FPS, "width": width,
+                "height": height, "engine": "Pillow", "output": str(output)}
     with tempfile.TemporaryDirectory(prefix="apex-pillow-") as temp:
         folder = Path(temp)
         card = draw_caption(normalized, width, height) if component == "caption-card" else None
@@ -270,11 +289,13 @@ def main():
     parser.add_argument("--width", type=int, default=1920)
     parser.add_argument("--height", type=int, default=1080)
     parser.add_argument("--preview", action="store_true")
+    parser.add_argument("--preview-plate", type=Path,
+                        help="Local caption playground source clip, composed with a Pillow card")
     args = parser.parse_args()
     if args.width <= 0 or args.height <= 0:
         raise ValueError("Invalid frame size")
     print(json.dumps(render(args.component, json.loads(args.props.read_text()), args.output,
-                            args.width, args.height, args.preview)))
+                            args.width, args.height, args.preview, args.preview_plate)))
 
 
 if __name__ == "__main__":

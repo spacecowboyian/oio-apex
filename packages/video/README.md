@@ -406,10 +406,27 @@ pair. See "Batch-exporting clips from Storybook" above.
 
 For the current motion and export rules for simple Shorts labels and captions,
 see [MOTION_GRAPHICS.md](MOTION_GRAPHICS.md). Storybook's **Remotion** section
-shows the browser reference; its **Pillow** section plays encoded frames drawn
-by `pillow/render.py` during local development. See `Pillow/Parity` for the
-family-by-family coverage. A Pillow export is reviewed against the Remotion
-reference before claiming parity.
+shows the browser reference. Its **Pillow** section plays committed, ready-made
+MP4 examples drawn by `pillow/render.py`, so a hosted style guide displays them
+without a render server. `Pillow/Caption Card` includes the same four caption
+boundaries over real OIO footage at 1080×1920 and 1920×1080. `Pillow/Local
+Studio` edits component props, previews them with Remotion immediately, and
+automatically builds a downloadable Pillow/FFmpeg clip when Storybook runs
+locally. This needs `uv`, Pillow, and FFmpeg. A hosted build keeps the Remotion
+preview but does not offer local export. See `Pillow/Parity` for family-by-family
+coverage; a Pillow export is reviewed against the Remotion reference before
+claiming parity.
+
+Regenerate the committed examples after changing the renderer or their fixtures:
+
+```bash
+uv run packages/video/pillow/build_storybook_examples.py --source-video /absolute/path/to/assembled-clean-v3.mp4
+```
+
+The clean source is the OIO Shorts job `2026-12-05-shorts-producer-test` and is
+provided explicitly. The repository contains only its short encoded example
+and clean studio plate clips, alongside the Pillow-rendered samples. The
+fixtures are in `pillow/storybook-examples.json`.
 
 Burned-in forced captions, all-caps in the brand's translucent-black box. One
 command from a video to a captioned video:

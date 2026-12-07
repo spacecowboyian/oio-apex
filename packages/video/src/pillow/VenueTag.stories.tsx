@@ -1,10 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { PillowClip } from "./PillowClip";
+import { PillowExample } from "./PillowExample";
 
-const meta: Meta<typeof PillowClip> = { title: "Pillow/Venue Tag", component: PillowClip };
+const meta: Meta<typeof PillowExample> = { title: "Pillow/Venue Tag", component: PillowExample };
 export default meta;
-type Story = StoryObj<typeof PillowClip>;
-
-export const Main: Story = { args: { component: "venue-tag",
-  props: { venue: "I-35 SPEEDWAY", location: "WINSTON, MISSOURI", holdSeconds: 3 },
-  width: 1920, height: 1080 } };
+export const Main: StoryObj<typeof PillowExample> = {
+  render: () => <PillowExample id="venue-tag" label="I-35 Speedway · Winston, Missouri" width={1920} height={1080} />,
+};

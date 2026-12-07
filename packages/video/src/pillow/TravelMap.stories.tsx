@@ -1,16 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { PillowClip } from "./PillowClip";
+import { PillowExample } from "./PillowExample";
 
-const meta: Meta<typeof PillowClip> = { title: "Pillow/Travel Map", component: PillowClip };
+const meta: Meta<typeof PillowExample> = { title: "Pillow/Travel Map", component: PillowExample };
 export default meta;
-type Story = StoryObj<typeof PillowClip>;
-
-export const Main: Story = { args: { component: "travel-map",
-  props: { fromLabel: "KC", toLabel: "LAKE GARNETT", miles: 77,
-    drawSeconds: 3.5, holdSeconds: 1.5, showMileage: true },
-  width: 1920, height: 1080 } };
-
-export const NoMileage: Story = { args: { component: "travel-map",
-  props: { fromLabel: "KC", toLabel: "LAKE GARNETT", miles: 77,
-    drawSeconds: 3.5, holdSeconds: 1.5, showMileage: false },
-  width: 1920, height: 1080 } };
+type Story = StoryObj<typeof PillowExample>;
+export const Main: Story = {
+  render: () => <PillowExample id="travel-map" label="KC to Lake Garnett · mileage visible" width={1920} height={1080} />,
+};
+export const NoMileage: Story = {
+  render: () => <PillowExample id="travel-map-no-mileage" label="KC to Lake Garnett · mileage hidden" width={1920} height={1080} />,
+};

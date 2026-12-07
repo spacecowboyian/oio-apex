@@ -1,18 +1,15 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { PillowClip } from "./PillowClip";
-import shorts from "../../shorts-reference.json";
+import { PillowExample } from "./PillowExample";
 
-const meta: Meta<typeof PillowClip> = { title: "Pillow/Lower Third", component: PillowClip };
+const meta: Meta<typeof PillowExample> = { title: "Pillow/Lower Third", component: PillowExample };
 export default meta;
-type Story = StoryObj<typeof PillowClip>;
+type Story = StoryObj<typeof PillowExample>;
 
 export const ShortsUpperLabel: Story = {
-  args: { component: "lower-third", props: shorts.lowerThird,
-    width: shorts.frame.width, height: shorts.frame.height },
+  render: () => <PillowExample id="lower-third-shorts" label="Shorts upper label · spring entrance and reverse exit"
+    width={1080} height={1920} />,
 };
-
-export const Main: Story = {
-  args: { component: "lower-third", props: { fact: "85 MR2", name: "GOBLIN",
-    anchor: "right", surface: "dark", holdSeconds: 3 },
-  width: 1920, height: 1080 },
+export const LandscapeLabel: Story = {
+  render: () => <PillowExample id="lower-third-landscape" label="Landscape lower third"
+    width={1920} height={1080} />,
 };

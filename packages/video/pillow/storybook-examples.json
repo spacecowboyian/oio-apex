@@ -1,0 +1,29 @@
+{
+  "captionSequence": {
+    "sourceStartSeconds": 12.5,
+    "sourceEndSeconds": 15.54,
+    "fontSizePx": 58,
+    "cards": [
+      { "text": "See there", "start": 12.5, "end": 12.92 },
+      { "text": "it is it's a", "start": 12.92, "end": 13.52 },
+      { "text": "car it's an", "start": 13.52, "end": 14.48 },
+      { "text": "AE92 Corolla", "start": 14.48, "end": 15.54 }
+    ]
+  },
+  "clips": [
+    { "id": "lower-third-shorts", "component": "lower-third", "width": 1080, "height": 1920,
+      "props": { "fact": "AI PRODUCER", "name": "REAL CAR", "anchor": "left", "surface": "dark", "placement": "top", "safeInsetPx": 400, "scrim": true, "scrimHeightPct": 48, "fontScale": 0.75, "holdSeconds": 4 } },
+    { "id": "lower-third-landscape", "component": "lower-third", "width": 1920, "height": 1080,
+      "props": { "fact": "85 MR2", "name": "GOBLIN", "anchor": "right", "surface": "dark", "holdSeconds": 3 } },
+    { "id": "event-date", "component": "event-date", "width": 1920, "height": 1080,
+      "props": { "code": "KCRX", "dateISO": "2026-07-19", "holdSeconds": 3 } },
+    { "id": "venue-tag", "component": "venue-tag", "width": 1920, "height": 1080,
+      "props": { "venue": "I-35 SPEEDWAY", "location": "WINSTON, MISSOURI", "holdSeconds": 3 } },
+    { "id": "chapter-marker", "component": "chapter-marker", "width": 1920, "height": 1080,
+      "props": { "seq": 3, "title": "Bleeding the brakes", "holdSeconds": 3 } },
+    { "id": "travel-map", "component": "travel-map", "width": 1920, "height": 1080,
+      "props": { "fromLabel": "KC", "toLabel": "LAKE GARNETT", "miles": 77, "drawSeconds": 3.5, "holdSeconds": 1.5, "showMileage": true } },
+    { "id": "travel-map-no-mileage", "component": "travel-map", "width": 1920, "height": 1080,
+      "props": { "fromLabel": "KC", "toLabel": "LAKE GARNETT", "miles": 77, "drawSeconds": 3.5, "holdSeconds": 1.5, "showMileage": false } }
+  ]
+}

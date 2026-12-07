@@ -1,10 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { PillowClip } from "./PillowClip";
+import { PillowExample } from "./PillowExample";
 
-const meta: Meta<typeof PillowClip> = { title: "Pillow/Chapter Marker", component: PillowClip };
+const meta: Meta<typeof PillowExample> = { title: "Pillow/Chapter Marker", component: PillowExample };
 export default meta;
-type Story = StoryObj<typeof PillowClip>;
-
-export const Main: Story = { args: { component: "chapter-marker",
-  props: { seq: 3, title: "Bleeding the brakes", holdSeconds: 3 },
-  width: 1920, height: 1080 } };
+export const Main: StoryObj<typeof PillowExample> = {
+  render: () => <PillowExample id="chapter-marker" label="03 · Bleeding the brakes" width={1920} height={1080} />,
+};
