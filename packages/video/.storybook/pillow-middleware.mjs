@@ -10,6 +10,67 @@ const root = path.resolve(import.meta.dirname, "..");
 const cache = path.join(os.tmpdir(), "oio-apex-pillow-storybook");
 const supported = new Set(["lower-third", "caption-card", "event-date", "venue-tag", "chapter-marker", "travel-map"]);
 const inFlight = new Map();
+const queue = [];
+let active = 0;
+const MAX_ACTIVE = 1;
+
+const fingerprint = async (input) => {
+  const hash = createHash("sha256").update(JSON.stringify(input));
+  for (const file of ["pillow/render.py", "pillow/spring-curves.json",
+    "../tokens/tokens.json", "../tokens/fonts/HelveticaNeue-Bold.ttf"]) {
+    hash.update(file);
+    hash.update(await fs.readFile(path.resolve(root, file)));
+  }
+  return hash.digest("hex");
+};
+
+const pump = () => {
+  while (active < MAX_ACTIVE && queue.length) {
+    const job = queue.shift();
+    if (job.waiters === 0) {
+      if (inFlight.get(job.hash) === job) inFlight.delete(job.hash);
+      job.reject(new Error("Preview request cancelled"));
+      continue;
+    }
+    active++;
+    job.controller = new AbortController();
+    (async () => {
+      const temporary = await fs.mkdtemp(path.join(cache, `${job.hash}-`));
+      const propsPath = path.join(temporary, "props.json");
+      const rendered = path.join(temporary, "render.mp4");
+      try {
+        await fs.writeFile(propsPath, JSON.stringify(job.props));
+        await execFileAsync(process.env.UV_BIN || "uv", ["run", "--script",
+          path.join(root, "pillow/render.py"), "--component", job.component,
+          "--props", propsPath, "--output", rendered,
+          "--width", String(job.width), "--height", String(job.height), "--preview"],
+        { cwd: root, timeout: 120000, signal: job.controller.signal });
+        if (job.waiters === 0) throw new Error("Preview request cancelled");
+        await fs.rename(path.join(temporary, "render.poster.png"), `${job.output.slice(0, -4)}.poster.png`);
+        await fs.rename(rendered, job.output); // MP4 is the cache-ready marker.
+      } finally {
+        await fs.rm(temporary, { recursive: true, force: true });
+      }
+    })().then(job.resolve, job.reject).finally(() => {
+      active--;
+      if (inFlight.get(job.hash) === job) inFlight.delete(job.hash);
+      pump();
+    });
+  }
+};
+
+const renderJob = (hash, component, props, width, height, output) => {
+  let job = inFlight.get(hash);
+  if (!job) {
+    job = { hash, component, props, width, height, output, waiters: 0, controller: null };
+    job.promise = new Promise((resolve, reject) => { job.resolve = resolve; job.reject = reject; });
+    inFlight.set(hash, job);
+    queue.push(job);
+  }
+  job.waiters++;
+  pump();
+  return job;
+};
 
 const readBody = (req) => new Promise((resolve, reject) => {
   let body = "";
@@ -41,30 +102,32 @@ export const pillowMiddlewarePlugin = () => ({
             width < 100 || height < 100 || width > 3840 || height > 3840) {
           return sendJson(res, 400, { error: "Unsupported component or frame" });
         }
-        const rendererMtime = (await fs.stat(path.join(root, "pillow/render.py"))).mtimeMs;
-        const hash = createHash("sha256").update(JSON.stringify({ component, props, width, height, rendererMtime })).digest("hex");
+        const hash = await fingerprint({ component, props, width, height });
         await fs.mkdir(cache, { recursive: true });
-        const propsPath = path.join(cache, `${hash}.json`);
         const output = path.join(cache, `${hash}.mp4`);
-        if (!inFlight.has(hash)) {
-          const job = (async () => {
-            try {
-              await fs.access(output);
-            } catch {
-              await fs.writeFile(propsPath, JSON.stringify(props));
-              await execFileAsync(process.env.UV_BIN || "uv", ["run", "--script",
-                path.join(root, "pillow/render.py"), "--component", component,
-                "--props", propsPath, "--output", output,
-                "--width", String(width), "--height", String(height), "--preview"],
-              { cwd: root, timeout: 120000 });
+        try {
+          await fs.access(output);
+        } catch {
+          const job = renderJob(hash, component, props, width, height, output);
+          const disconnect = () => {
+            if (res.writableEnded) return;
+            job.waiters--;
+            if (job.waiters === 0) {
+              if (inFlight.get(hash) === job) inFlight.delete(hash);
+              job.controller?.abort();
             }
-          })().finally(() => inFlight.delete(hash));
-          inFlight.set(hash, job);
+          };
+          res.once("close", disconnect);
+          try { await job.promise; } finally {
+            res.off("close", disconnect);
+            if (!res.destroyed) job.waiters--;
+          }
         }
-        await inFlight.get(hash);
+        if (res.destroyed) return;
         return sendJson(res, 200, { engine: "Pillow", video: `/pillow-media/${hash}.mp4`,
           poster: `/pillow-media/${hash}.poster.png` });
       } catch (error) {
+        if (res.destroyed) return;
         return sendJson(res, 500, { error: String(error.message || error) });
       }
     });

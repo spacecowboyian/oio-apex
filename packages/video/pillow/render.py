@@ -52,7 +52,7 @@ def normalize(component, props):
                 "fontScale": 1, "holdSeconds": 3, **props}
     if component == "event-date":
         d = date.fromisoformat(props["dateISO"])
-        return normalize("lower-third", {"fact": f"{d.strftime('%B').upper()}.{d.day:02d}.{d.year % 100:02d}",
+        return normalize("lower-third", {"fact": f"{d.strftime('%B').upper()}.{d.day}.{d.year % 100:02d}",
                                         "name": props["code"], "anchor": "right", "surface": "light",
                                         "placement": "top", "scrim": False, "safeInsetPx": 64,
                                         "fontScale": 0.6, "holdSeconds": props.get("holdSeconds", 3)})
