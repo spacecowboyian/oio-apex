@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { color, type } from "../theme";
-import { PageHeading, SectionHeading, RuleNote } from "./Heading";
+import { PageHeading, SectionHeading, RuleNote, StackedDisplayHeading } from "./Heading";
 
 /**
- * The document-heading grammar, locked 2026-07-28 in `type.heading`.
+ * The document-heading grammar, locked 2026-07-28 in `type.heading`, plus the
+ * stacked display heading approved for the OIO website launch in 2026-12-07.
  *
  * These are for a *document* — a build record, a spec sheet, a README rendered
  * for the web. Not the two-tier thumbnail hero lockup, which is its own thing
@@ -15,10 +16,9 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          "Page and section headings, rendered from `type.heading` rather than restating it. " +
-          "Every value below — case, weight, tracking, line-height and the clamp bounds — is read " +
-          "from the token file, so changing `type.heading` changes these components and anything " +
-          "built on them.",
+          "Document page and numbered section headings use `type.heading`. The separate stacked " +
+          "display heading uses `type.stackedDisplayHeading` and measures both lines in the real " +
+          "font so the visually shorter line sets the scale and both ink edges align.",
       },
     },
   },
@@ -39,7 +39,7 @@ type Story = StoryObj;
 export const Page: Story = {
   render: () => (
     <PageHeading
-      eyebrow="KCRX Event 5 · Modified RWD · 7.19.26"
+      overline={{ fact: "KCRX Event 5 · Modified RWD", name: "7.19.26" }}
       standfirst="The standfirst sits at body size in muted, so the heading carries the whole hierarchy on weight and case rather than needing a second accent."
     >
       KCRX Event 5, Build Record
@@ -47,10 +47,41 @@ export const Page: Story = {
   ),
 };
 
-/** Without the optional eyebrow and standfirst — the heading alone. */
+/** Without the optional overline and standfirst — the heading alone. */
 export const PageBare: Story = {
   name: "Page — bare",
   render: () => <PageHeading>Seized Bolts and Other Lies</PageHeading>,
+};
+
+/** Approved OIO website launch formula, with the shorter payoff line as anchor. */
+export const StackedDisplay: Story = {
+  name: "Stacked display — shorter payoff",
+  render: () => <div style={{ width: "min(100%, 390px)", padding: 12,
+    border: `1px solid ${color.base.line}`, boxSizing: "border-box" }}>
+    <StackedDisplayHeading setup="A little something" payoff="for the drive"
+      targetWidthFraction={0.75} maxTargetWidthPx={320} />
+  </div>,
+};
+
+/** The first line can anchor the same rule; no phrase-specific size ratio. */
+export const StackedDisplayFirstShorter: Story = {
+  name: "Stacked display — shorter setup",
+  render: () => <div style={{ width: "min(100%, 390px)", padding: 12,
+    border: `1px solid ${color.base.line}`, boxSizing: "border-box" }}>
+    <StackedDisplayHeading setup="The run" payoff="gets away from us"
+      targetWidthFraction={0.75} maxTargetWidthPx={320} />
+  </div>,
+};
+
+/** The page/document heading and small numbered section heading stay separate. */
+export const HeadingRoles: Story = {
+  name: "Three heading roles",
+  render: () => <div style={{ display: "grid", gap: 30 }}>
+    <PageHeading>Build record</PageHeading>
+    <div style={{ maxWidth: 390 }}><StackedDisplayHeading setup="Built around"
+      payoff="the people" targetWidthFraction={0.75} maxTargetWidthPx={320} /></div>
+    <SectionHeading seq="03" title="Typography" />
+  </div>,
 };
 
 /**

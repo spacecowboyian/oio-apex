@@ -1,0 +1,7 @@
+@font-face {
+  font-family: "Apex Helvetica Neue";
+  src: url("/fonts/HelveticaNeue-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
